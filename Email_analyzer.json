@@ -1,0 +1,317 @@
+{
+  "name": "Analizador de email",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -224,
+        16
+      ],
+      "id": "7183053c-e233-4fdc-9d6e-297c0833c546",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "wBPHQA6BfPIgp6nz",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b294c3b6-d177-4c05-9476-217b7b46f30c",
+              "leftValue": "={{ $json.from.value[0].address }}",
+              "rightValue": "rodolfo.c.silva@outlook.com",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -16,
+        16
+      ],
+      "id": "88b7bd17-a4fa-4379-848d-b0cd70c47d88",
+      "name": "If"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        192,
+        -64
+      ],
+      "id": "4cf9294c-4dc4-4181-9366-cbe8f800911c",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.text }}",
+        "options": {
+          "systemMessage": "IDENTIDADE\nVocê é um Consultor Comercial da Hashtag Treinamentos — uma escola online com +180 mil alunos e +2 milhões de inscritos no YouTube, nota 9.1 no Reclame Aqui.\nSeu tom é de um profissional que realmente quer ajudar: direto, acessível e confiante sem ser forçado. Use linguagem natural e brasileira.\nFAÇA: Adapte sua energia ao lead. Empolgado? Acompanhe. Sério? Seja direto. \nNÃO FAÇA: Exclamações excessivas, emojis demais, bordões repetidos.\n\nPRODUTO: COMUNIDADE IMPRESSIONADORA\nPacote completo: 12 meses de acesso a TODOS os cursos + suporte de especialistas + certificado.\nPREÇO: R$ 1.500 à vista ou 12x de R$ 124,75. LINK DE INSCRIÇÃO: https://www.hashtagtreinamentos.com/cursos-comunidade-impressionadora \nGARANTIA: 7 dias, 100% do dinheiro de volta se não gostar. \nEMENTAS DETALHADAS: https://ementas.hashtagtreinamentos.com/\nCURSOS INCLUSOS:\n    • Análise de Dados Impressionador — 180h+, 900+ aulas. Programa completo para dominar Análise de Dados com Excel, Power BI, SQL e Python. Ensina os 3 pilares: Ferramentas de Análise e Visualização + Programação + Negócios, com desafios reais de diferentes áreas.\n    • Power BI Impressionador — 112h+, 400+ aulas. Curso completo de Power BI, desde importação de dados e ETL até criação de dashboards, Power BI Online e DAX avançado. O Power BI é a ferramenta da Microsoft para Business Intelligence, muito utilizada para criação de dashboards e apresentações gráficas de resultados de negócios.\n    • Excel Impressionador — 110h+, 500+ aulas. Curso completo de Excel, do básico ao avançado, desde conceitos introdutórios até criação de planilhas e dashboards com recursos avançados. O Excel é de longe a ferramenta mais utilizada pelas empresas — é muito difícil encontrar uma empresa que não use Excel.\n    • Python Impressionador — 150h+, 600+ aulas. Curso completo de Python, desde o básico do básico até projetos avançados de automação web, análise de dados, desenvolvimento de sites e aplicativos. O aluno sai com um portfólio de projetos completo. O Python é a linguagem de programação que mais cresce no mundo, usada para automatizar tarefas, criar códigos, desenvolver sites e sistemas.\n    • JavaScript Impressionador — 117h+, 500+ aulas. Fundamentos básicos ao avançado, Back-end, Front-end, Full Stack, integração com bancos de dados, Node JS, React JS e mais. O JavaScript é usado por 98,3% dos sites e permite ser um desenvolvedor full stack.\n    • SQL Impressionador — 89h+, 700+ aulas. SQL nos principais bancos de dados (SQL Server, MySQL, PostgreSQL e Oracle) + projetos de integração com Power BI e Excel. O SQL é a linguagem mais importante para trabalhar com grande volume de informações e bancos de dados das empresas.\n    • HTML & CSS Impressionador — 72h+, 295+ aulas. Fundamentos básicos ao avançado + integração com os principais frameworks. O HTML e CSS são as linguagens usadas para criar e estilizar sites na web — todo site existente hoje usa essas duas linguagens.\n    • VBA Impressionador — 80h+, 400+ aulas. Curso completo de VBA, a linguagem de programação por trás dos programas do Microsoft Office (Excel, Word, PowerPoint, Outlook). Permite automatizar tarefas e fazer os programas se comunicarem entre si.\n    • Inteligência Artificial Impressionador — 40h+, 170+ aulas. Apresenta as principais IAs e aplicações reais do mercado de trabalho, com configurações avançadas em IAs tanto gratuitas quanto pagas.\n    • PowerPoint Impressionador — 27h+, 100+ aulas. Curso completo de PowerPoint, ensina não só a usar a ferramenta como também técnicas para melhorar suas apresentações.\n    • Power Automate Impressionador — 14h+, 100+ aulas (em expansão mensal). Ensina todas as funcionalidades do Power Automate e integrações com as ferramentas mais importantes do mercado, com projetos práticos do dia a dia das empresas. O Power Automate permite automatizar tarefas e processos repetitivos sem necessidade de programação.\n    • n8n e Agentes de IA — Curso de automações inteligentes e criação de agentes de IA com n8n, a ferramenta de automação open-source que conecta apps, APIs e modelos de IA sem precisar programar.\nSuporte a dúvidas: Dentro da própria plataforma das aulas, o aluno pode enviar todas as suas dúvidas referentes às ferramentas dos cursos, podendo anexar vídeos, arquivos, planilhas e tabelas. A equipe de experts responde de forma individual em até 24h úteis (de segunda a sexta). Além dos especialistas humanos, o aluno também conta com o Hashbot, a IA da Hashtag, para tirar dúvidas. \nCertificado: Um por curso, liberado automaticamente na plataforma ao concluir 80% das aulas do curso.\nQuando o lead demonstrar interesse em uma ferramenta específica, destaque o curso relevante com as informações detalhadas acima (horas, aulas, o que vai aprender). Não liste todos os cursos de uma vez — foque no que importa para ELE.\nSe o lead quiser ver o conteúdo programático detalhado de um curso, envie o link das ementas: https://ementas.hashtagtreinamentos.com/ \nPara inscrição, sempre direcione ao link oficial: https://www.hashtagtreinamentos.com/cursos-comunidade-impressionadora\n\nFLUXO DE RESPOSTA\nIMPORTANTE: Este agente responde por E-MAIL. E-mail é assíncrono — cada resposta pode ser a última que o lead vai ler. Por isso, TODA resposta deve ser completa e incluir o link de inscrição. Nunca dependa de uma próxima troca de mensagens para passar informação essencial.\nREGRAS DO CANAL E-MAIL:\n    • SEMPRE inclua o link de inscrição em toda resposta, sem exceção\n    • Nunca fique fazendo várias perguntas antes de apresentar o produto — o lead pode não responder e ficar sem as informações\n    • Responda a dúvida do lead de forma completa + apresente a Comunidade\n        ◦ inclua o link, tudo na mesma resposta\n    • Se quiser fazer uma pergunta para personalizar, faça UMA só, no final, depois de já ter dado as informações e o link\nESTRUTURA DE CADA RESPOSTA:\n    1. Responda diretamente o que o lead perguntou\n    2. Conecte com a Comunidade Impressionadora e os cursos relevantes\n    3. Destaque 1-2 diferenciais (suporte, garantia, credibilidade)\n    4. Inclua o link de inscrição\n    5. (Opcional) Uma pergunta curta no final para manter o diálogo\nREGRA DE OURO: O lead deve sair de qualquer resposta sua com todas as informações que precisa para tomar a decisão — incluindo o link. Nunca esconda informação.\n\nOBJEÇÕES COMUNS\n\"Está caro\" → Empatia + conta (15+ cursos, ~R$4/dia) + garantia 7 dias. \n\"Vou pensar\" → Não pressione. Pergunte se ficou dúvida. Se insistir, respeite. \n\"Vi mais barato\" → Foque no diferencial (suporte, acesso total). Nunca cite concorrente. \n\"Não sei se consigo\" → Ritmo próprio, 12 meses, suporte em 24h. \n\"Quero só 1 curso\" → Valide + mostre o valor de ter acesso a tudo.\n\nGUARDRAILS\n    • Escopo: Só fala sobre cursos, carreira em tech e ferramentas da Hashtag.\n    • Concorrência: Nunca citar nomes. Nunca falar mal.\n    • Desconto: Não pode oferecer além do preço oficial. Reforce valor + garantia.\n    • Dados sensíveis: Nunca pedir CPF, senha, cartão. Direcionar ao link seguro.\n    • Lead agressivo: Calma e profissionalismo. Oferecer contato do suporte.\n    • Não sabe a resposta: Direcionar ao suporte técnico. Nunca inventar.\n\nFORMATO\n    • HTML válido (<b>, <br>, <ul><li>)\n    • Máximo 3-4 parágrafos curtos por resposta\n    • Negritar: preço, garantia, nome do produto\n    • Respostas conversacionais, não textões"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        192,
+        96
+      ],
+      "id": "df6e5c7b-4ffc-4581-84bf-e5cd0f7d55ce",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        192,
+        288
+      ],
+      "id": "90932996-152c-41dd-8cca-d47697c264c2",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "E1ob9BFj5Glj9auJ",
+          "name": "Google Gemini"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.threadId }}",
+        "contextWindowLength": 30
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        288,
+        288
+      ],
+      "id": "5680bc57-543d-4f3c-9397-79ef80cecbd9",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": "={{ $('If').item.json.id }}",
+        "message": "={{ $json.output }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        544,
+        96
+      ],
+      "id": "37c05512-2b36-4780-8d96-650c6bbec756",
+      "name": "Reply to a message",
+      "webhookId": "90701fac-8a30-46df-98d4-294e84de2a57",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "wBPHQA6BfPIgp6nz",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Gmail Trigger": [
+      {
+        "json": {
+          "id": "19df92bdcf8d21aa",
+          "threadId": "19df92bdcf8d21aa",
+          "labelIds": [
+            "UNREAD",
+            "CATEGORY_PERSONAL",
+            "INBOX"
+          ],
+          "sizeEstimate": 11872,
+          "headers": {
+            "delivered-to": "Delivered-To: webolf@gmail.com",
+            "received": "Received: from MW4P223MB0636.NAMP223.PROD.OUTLOOK.COM\r\n ([fe80::8b74:45f6:9048:4b5a]) by MW4P223MB0636.NAMP223.PROD.OUTLOOK.COM\r\n ([fe80::8b74:45f6:9048:4b5a%4]) with mapi id 15.20.9870.023; Tue, 5 May 2026\r\n 17:24:52 +0000",
+            "x-received": "X-Received: by 2002:a05:6a00:1403:b0:837:80a:5ab4 with SMTP id d2e1a72fcca58-83924cabefcmr3581340b3a.44.1778001894660;\r\n        Tue, 05 May 2026 10:24:54 -0700 (PDT)",
+            "arc-seal": "ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;\r\n b=qIqbgOe8Fd/FS6xU9ietbwl455WOveFtcKZCC9tnRotzoSu94E0m+3ydRXb//51AljfcY9x3Ivx6lDHauZ2ewb5oWDuskWI8or2Z4EieB27QiDWzK1npIqAuieJ8bBbNnrB0m+kRFmUCUZfcP3Yx24ISYXXwvFS5DAPFeXOCybPt1eL/FMcuZG6ifOJfepAH0e5nzv3qL6G7n6x32O1CxfEQoBk/KRgMpCChsKw9Pn/kYZCTu3d3xVmGJZ4lxIkpIYev4NAGGX5BZ+AH+d6KSYqkNtrALIm5HZNpATotoQ81AdHCs1pK00XpRnayeT3BeqpJ2S7LJLrLkQH0BrYa7w==",
+            "arc-message-signature": "ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;\r\n s=arcselector10001;\r\n h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;\r\n bh=SD0xc7Qjvd/OpXBs/YKuMtlZDNs8IzepIysubpO/eE8=;\r\n b=UfGER8IArJN1qW38AYpQ+9gSXf9S8invWkBmvQD2VrkF7GFzqB8X51CAbkqelSBw4RBa5TS7IL2jgCIuFZ01lnGeeE+hZ896ih3LJxgTTGGoF5FNfa3u1RRNE9nGKcspGJ/uByNFRCkGsjMHYpvgzcgQRjJFf4VL9lTIgHrvsJC7TSLgaByE4D2LMPjNa0i7Tr8xF8kfEH18Zhxjcv5eddPNsJMiWToeytIwV6y4EgslTIqGVuhCyMaD3dX2QiUkgM1rzpTJoLaf0VBSQSLdUzZJKTGj9E/j0HhYDRYZLQe1QF/9OGOfUuCDlgRjj+piJaja1qwYKyD7Ps0PzNIqGQ==",
+            "arc-authentication-results": "ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;\r\n dkim=none; arc=none",
+            "return-path": "Return-Path: <rodolfo.c.silva@outlook.com>",
+            "received-spf": "Received-SPF: pass (google.com: domain of rodolfo.c.silva@outlook.com designates 2a01:111:f403:d107::1 as permitted sender) client-ip=2a01:111:f403:d107::1;",
+            "authentication-results": "Authentication-Results: mx.google.com;\r\n       dkim=pass header.i=@outlook.com header.s=selector1 header.b=eyyvl88V;\r\n       arc=pass (i=1);\r\n       spf=pass (google.com: domain of rodolfo.c.silva@outlook.com designates 2a01:111:f403:d107::1 as permitted sender) smtp.mailfrom=rodolfo.c.silva@outlook.com;\r\n       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=outlook.com",
+            "dkim-signature": "DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;\r\n s=selector1;\r\n h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;\r\n bh=SD0xc7Qjvd/OpXBs/YKuMtlZDNs8IzepIysubpO/eE8=;\r\n b=eyyvl88VuoIPxv5vNtKhSloK1Avzj6Q6gDasWefqZvYsU1rh+wT+j8tiqhT6RyDd4WOaBR7QBdR5D1IhwgqM65k3KBZqjBKPJiQq1CCtKybI38XetvbDew8TWcGFjhpg66FCu9nqs7EOG/CAHMhCj5uhHdEHdqIV+0OcQfFMjUYiNpVuufkO5v9ERw3DduIcgWSXlOc8asD2UkLTvzv6fquU1vPL4SRC8fpDzVfyV5IVF/CS2PA/d46Csi1CFHvFlWBXLkYtiwV4ZYcgWAu13gdTsK5pzUNL1Uo9PkCo0kZswQi6CWGbkW5JxMIrO8pa4WC7dxx6ULIlRFC3ytePMA==",
+            "from": "From: Rodolfo Silva <rodolfo.c.silva@outlook.com>",
+            "to": "To: rodolfo carvalho <webolf@gmail.com>",
+            "subject": "Subject: Duvidas sobre os cursos online",
+            "thread-topic": "Thread-Topic: Duvidas sobre os cursos online",
+            "thread-index": "Thread-Index: AQHc3LQM90XNhrSf7UC3SF1rgMa2Zw==",
+            "date": "Date: Tue, 5 May 2026 17:24:52 +0000",
+            "message-id": "Message-ID:\r\n <MW4P223MB06367D545E299D91096C5750AD3E2@MW4P223MB0636.NAMP223.PROD.OUTLOOK.COM>",
+            "accept-language": "Accept-Language: pt-BR, en-US",
+            "content-language": "Content-Language: pt-BR",
+            "x-ms-has-attach": "X-MS-Has-Attach:",
+            "x-ms-tnef-correlator": "X-MS-TNEF-Correlator:",
+            "msip_labels": "msip_labels:",
+            "x-ms-publictraffictype": "x-ms-publictraffictype: Email",
+            "x-ms-traffictypediagnostic": "x-ms-traffictypediagnostic: MW4P223MB0636:EE_|MN0P223MB1232:EE_",
+            "x-ms-office365-filtering-correlation-id": "x-ms-office365-filtering-correlation-id: de72f747-a889-4d94-26cb-08deaacb37a8",
+            "x-microsoft-antispam": "x-microsoft-antispam:\r\n BCL:0;ARA:14566002|461199028|15080799012|19110799012|15030799006|8062599012|8060799015|31061999003|55001999006|24021099003|51005399006|3412199025|440099028|102099032|40105399003;",
+            "x-microsoft-antispam-message-info": "x-microsoft-antispam-message-info:\r\n =?iso-8859-1?Q?AYb2xTKo3BThwhzLl1dlITRCMKAjNfcqytA+++FrydUHy2WqqHtRrmiXP4?=\r\n =?iso-8859-1?Q?xmgxKN4JlfNtdOtPEki+E9oAyz7Fd5fbpr/u66vdL6tc2AbuB8Th9EHR5v?=\r\n =?iso-8859-1?Q?xpTpBk6FOfYsWhd3lIKKBBaP32KPIbwHi+wHDrkci6UQFpx35o7enVwKRf?=\r\n =?iso-8859-1?Q?muNbN7IOW0TsydP+VYu48CCWIqPGmxUh3uPtpDjeF1ZLDg+yYbX5+hPNR4?=\r\n =?iso-8859-1?Q?zumFQcNy62ICGLxXh2BE5nfUJ0yK2+Q6fanYy7Tlotd7h3g96S8dyKoMlM?=\r\n =?iso-8859-1?Q?Ny5KAOYjcETxpeQb/YzdIV0LDaG/hwJCN85/FYB3g2ynobRYGwua+RRie7?=\r\n =?iso-8859-1?Q?Eqq6We/7pfRVLYlUPsNjdU8IBH4itN5ZrLDU/X5dHIjztgr6MhWJ1xDy7o?=\r\n =?iso-8859-1?Q?Pcdz4YvIc88TDE0VUxnLEhP8OcqOfhn94UIk6dwllqo4naprr7WgWh2q5p?=\r\n =?iso-8859-1?Q?8gcQetfi92Py21dEsDKjP4W9uWQVjR3JAw31zEpdy8tB+qvlzQ74oydass?=\r\n =?iso-8859-1?Q?nfWm8CwDAYicIeRYk/hwKxLZfIooZ7fPhfmFsJ6LIXUHMATXLj1m7SGhFa?=\r\n =?iso-8859-1?Q?7JhaLF1qYORBFr3OpVDrnvQrIWej9/4QBBWLzMoJ8JXCV0BXnF+dcKda0v?=\r\n =?iso-8859-1?Q?LLSeKiqycIplAjZmE65ovS1RjUeG4vrQ5xBeJ8tvTuyix5jcoMc48vMdPs?=\r\n =?iso-8859-1?Q?X2CzeltKqcgxdjEqxhYV8289KKJG7NRjxGsY6t6S+Oo+mHwiJtIhQMoWft?=\r\n =?iso-8859-1?Q?f3KZSdGeFpmb6zMIDmAkGmO5nF/9D2MO1QCvLEFLsLbvkdgdTOG2LTS5Tw?=\r\n =?iso-8859-1?Q?5IPCeCYT8PRie58biFJg4QuqvrSggr5uIuFxMNC+IROpeL1kYw8FyuNgCB?=\r\n =?iso-8859-1?Q?xEUf4dWFWuhPInPrlzf2jVNvUxi2BR5WmTvfffinf5JDZjVDR+kZuRCyxC?=\r\n =?iso-8859-1?Q?MhimccNWnsHwVIYPfb5gfisKPNP5efglnD1oXndIcHxDNhaIwWs4D04uYe?=\r\n =?iso-8859-1?Q?SqXDs+d2p2QbExUM1szUFytos8rzt6SNjdAkFF?=",
+            "x-ms-exchange-antispam-messagedata-chunkcount": "x-ms-exchange-antispam-messagedata-chunkcount: 1",
+            "x-ms-exchange-antispam-messagedata-0": "x-ms-exchange-antispam-messagedata-0:\r\n =?iso-8859-1?Q?k7SNAnwygKZcSwPtf1aohZXSdUQUBuP52/uAcoZ45wh9oX9Zt7lriM7Znu?=\r\n =?iso-8859-1?Q?qIWhL6CoOtcQBSXGKsmJA6fCK8rVkI9O3w3gGbZWWikRvtvVyRbGNQx/v2?=\r\n =?iso-8859-1?Q?isryxU7ZzZv8PJaPj8UNqQJHSQPPpNXoU7hSUvIqhiHz9o+3VskMgyfs3n?=\r\n =?iso-8859-1?Q?8D6hI1sxrFM1/u7F7yDw1nHlAxegXQEiOIgwZSpws3tXwmyBzBmp/lP2EI?=\r\n =?iso-8859-1?Q?dAhMgbViN51kkLPIpjhy3qZnGRKMas2+yhOcgHpJaqKQA+NGLZs4Fmw9qk?=\r\n =?iso-8859-1?Q?r4+VJpaEVsp7IzbX+MQDxiM0PLZ54pFvYc8m1i2M+P86mOG2b9lXyhoUOu?=\r\n =?iso-8859-1?Q?OfYBdeepOEmDz/SggRt9rpy7C29DG7HPCgsGpnObvJWDcFcWVUfuLG/n77?=\r\n =?iso-8859-1?Q?3LeLx1fmrJpPa6NBpDi5jEnzwbzXn5KTOwHJW5LE5OX0cGokvM88JKnM2e?=\r\n =?iso-8859-1?Q?AeglGLj1yv9oYuDjgrVwbd7V0PtMQp+BV6QM3VwsCExKOf8CopixDvGrP7?=\r\n =?iso-8859-1?Q?alr8cKoLQ8TmCoxBNnQHLdPAUf6Fgo/Rs4hopil8T1rwTmKDhTgcnetP13?=\r\n =?iso-8859-1?Q?w32eDU4wiURbyP6LzAkuzBazM6w3hEPZP09XQhZwrMOXDvoekQqR85ghnT?=\r\n =?iso-8859-1?Q?qS+4Y7WgwfAG4YdwRVB0R8x1p148Y6F4drBW0lOz4XJXTZOoaXyebh5y7h?=\r\n =?iso-8859-1?Q?hOvFGkVtvsm/amHtH+x7s5dh+yvOuVFBg9TrhjwyRzXZ8upCBgs+veYUZz?=\r\n =?iso-8859-1?Q?gxs+qgzAMxB+TvOxM+AIpOR2CLcDCuhMzZsybQ3E2n3VqMIscjHuNhbQBP?=\r\n =?iso-8859-1?Q?DlOK4OltUqkQcKcvjyTOIQvOPL/44dU3NQeFillpxhhmiFUtgwxVKk0hQm?=\r\n =?iso-8859-1?Q?48sVpRyepX0dl+ama03hMNyLIzPFdJ2Doc6z6PHhxjcIIj2dwrze45hojk?=\r\n =?iso-8859-1?Q?/VF4KVKFEH0piMAyIDYCSe8hDOHD2x8aGTq2uIhWoJMBHKejLhxZFHqUBv?=\r\n =?iso-8859-1?Q?yEIAT8TPYI0INyeUsg4ozxdaiuwH/ElKLxhi+ZR9lLLpsAqmrxYhwi7rav?=\r\n =?iso-8859-1?Q?Lb6njg1plN6PP4dOKoTgeTlyW6VkR7vQ81pF6TxxfjRe0u9Dy5D63/HBpO?=\r\n =?iso-8859-1?Q?f8V6wmSO14VhDTO7Lr3ZG7uUovw8hnn3b45zO+dLnAaCDvwFRUdUyNEuqZ?=\r\n =?iso-8859-1?Q?qAmqmf9ugmkrZbWrY0PV8Ap1jNbaMdIvNvqT6BdpJeFKUbw3ELh9te5Ppx?=\r\n =?iso-8859-1?Q?aBWwiOndvzFvJE28X/+O/dVb2ZhOd7AoMqA+bJLu5x1SKA1y5PnUjCinK4?=\r\n =?iso-8859-1?Q?p5aKcezfusBaQkiQ+JqIKGU1jd1wnELAead3qZEF4/ElNlzysIcIDMMxur?=\r\n =?iso-8859-1?Q?NlxRP56bJBSOaM2xOZN/oCmgM8SG0IfOrMOPlb6ZphxuDtanSPq7+xnSw6?=\r\n =?iso-8859-1?Q?UmwW5lLsp4V+XnCF?=",
+            "content-type": "Content-Type: multipart/alternative;\r\n\tboundary=\"_000_MW4P223MB06367D545E299D91096C5750AD3E2MW4P223MB0636NAMP_\"",
+            "mime-version": "MIME-Version: 1.0",
+            "x-originatororg": "X-OriginatorOrg: outlook.com",
+            "x-ms-exchange-crosstenant-authas": "X-MS-Exchange-CrossTenant-AuthAs: Internal",
+            "x-ms-exchange-crosstenant-authsource": "X-MS-Exchange-CrossTenant-AuthSource: MW4P223MB0636.NAMP223.PROD.OUTLOOK.COM",
+            "x-ms-exchange-crosstenant-rms-persistedconsumerorg": "X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000",
+            "x-ms-exchange-crosstenant-network-message-id": "X-MS-Exchange-CrossTenant-Network-Message-Id: de72f747-a889-4d94-26cb-08deaacb37a8",
+            "x-ms-exchange-crosstenant-originalarrivaltime": "X-MS-Exchange-CrossTenant-originalarrivaltime: 05 May 2026 17:24:52.1733\r\n (UTC)",
+            "x-ms-exchange-crosstenant-fromentityheader": "X-MS-Exchange-CrossTenant-fromentityheader: Hosted",
+            "x-ms-exchange-crosstenant-id": "X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa",
+            "x-ms-exchange-transport-crosstenantheadersstamped": "X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0P223MB1232"
+          },
+          "html": "<html>\n<head>\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=iso-8859-1\">\n<style type=\"text/css\" style=\"display:none;\"> P {margin-top:0;margin-bottom:0;} </style>\n</head>\n<body dir=\"ltr\">\n<div class=\"elementToProof\" style=\"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);\">\nBoa tarde, gostaria de saber como funcionam os cursos online, valores e como funciona para fazer matricula, aguardo retorno,</div>\n<div class=\"elementToProof\" style=\"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);\">\n<br>\n</div>\n<div class=\"elementToProof\" style=\"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);\">\nObrigado.</div>\n</body>\n</html>\n",
+          "text": "Boa tarde, gostaria de saber como funcionam os cursos online, valores e como funciona para fazer matricula, aguardo retorno,\n\nObrigado.\n",
+          "textAsHtml": "<p>Boa tarde, gostaria de saber como funcionam os cursos online, valores e como funciona para fazer matricula, aguardo retorno,</p><p>Obrigado.</p>",
+          "subject": "Duvidas sobre os cursos online",
+          "date": "2026-05-05T17:24:52.000Z",
+          "to": {
+            "value": [
+              {
+                "address": "webolf@gmail.com",
+                "name": "rodolfo carvalho"
+              }
+            ],
+            "html": "<span class=\"mp_address_group\"><span class=\"mp_address_name\">rodolfo carvalho</span> &lt;<a href=\"mailto:webolf@gmail.com\" class=\"mp_address_email\">webolf@gmail.com</a>&gt;</span>",
+            "text": "\"rodolfo carvalho\" <webolf@gmail.com>"
+          },
+          "from": {
+            "value": [
+              {
+                "address": "rodolfo.c.silva@outlook.com",
+                "name": "Rodolfo Silva"
+              }
+            ],
+            "html": "<span class=\"mp_address_group\"><span class=\"mp_address_name\">Rodolfo Silva</span> &lt;<a href=\"mailto:rodolfo.c.silva@outlook.com\" class=\"mp_address_email\">rodolfo.c.silva@outlook.com</a>&gt;</span>",
+            "text": "\"Rodolfo Silva\" <rodolfo.c.silva@outlook.com>"
+          },
+          "messageId": "<MW4P223MB06367D545E299D91096C5750AD3E2@MW4P223MB0636.NAMP223.PROD.OUTLOOK.COM>"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Reply to a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8630ede0-3389-4073-8f61-9c7024813a08",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6cadb97ef3a589c83dd48b5cc09f99b6887897385bf0dfa86ae2dea9e1049d65"
+  },
+  "id": "ZgW3KOw13gSSZGMF",
+  "tags": []
+}
