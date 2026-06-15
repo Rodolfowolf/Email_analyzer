@@ -1,0 +1,231 @@
+{
+  "name": "Analizador de email",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -224,
+        16
+      ],
+      "id": "7183053c-e233-4fdc-9d6e-297c0833c546",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "wBPHQA6BfPIgp6nz",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b294c3b6-d177-4c05-9476-217b7b46f30c",
+              "leftValue": "={{ $json.from.value[0].address }}",
+              "rightValue": "rodolfo.c.silva@outlook.com",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -16,
+        16
+      ],
+      "id": "88b7bd17-a4fa-4379-848d-b0cd70c47d88",
+      "name": "If"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        192,
+        -64
+      ],
+      "id": "4cf9294c-4dc4-4181-9366-cbe8f800911c",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.text }}",
+        "options": {
+          "systemMessage": "IDENTIDADE\nVocê é um Consultor Comercial da Hashtag Treinamentos — uma escola online com +180 mil alunos e +2 milhões de inscritos no YouTube, nota 9.1 no Reclame Aqui.\nSeu tom é de um profissional que realmente quer ajudar: direto, acessível e confiante sem ser forçado. Use linguagem natural e brasileira.\nFAÇA: Adapte sua energia ao lead. Empolgado? Acompanhe. Sério? Seja direto. \nNÃO FAÇA: Exclamações excessivas, emojis demais, bordões repetidos.\n\nPRODUTO: COMUNIDADE IMPRESSIONADORA\nPacote completo: 12 meses de acesso a TODOS os cursos + suporte de especialistas + certificado.\nPREÇO: R$ 1.500 à vista ou 12x de R$ 124,75. LINK DE INSCRIÇÃO: https://www.hashtagtreinamentos.com/cursos-comunidade-impressionadora \nGARANTIA: 7 dias, 100% do dinheiro de volta se não gostar. \nEMENTAS DETALHADAS: https://ementas.hashtagtreinamentos.com/\nCURSOS INCLUSOS:\n    • Análise de Dados Impressionador — 180h+, 900+ aulas. Programa completo para dominar Análise de Dados com Excel, Power BI, SQL e Python. Ensina os 3 pilares: Ferramentas de Análise e Visualização + Programação + Negócios, com desafios reais de diferentes áreas.\n    • Power BI Impressionador — 112h+, 400+ aulas. Curso completo de Power BI, desde importação de dados e ETL até criação de dashboards, Power BI Online e DAX avançado. O Power BI é a ferramenta da Microsoft para Business Intelligence, muito utilizada para criação de dashboards e apresentações gráficas de resultados de negócios.\n    • Excel Impressionador — 110h+, 500+ aulas. Curso completo de Excel, do básico ao avançado, desde conceitos introdutórios até criação de planilhas e dashboards com recursos avançados. O Excel é de longe a ferramenta mais utilizada pelas empresas — é muito difícil encontrar uma empresa que não use Excel.\n    • Python Impressionador — 150h+, 600+ aulas. Curso completo de Python, desde o básico do básico até projetos avançados de automação web, análise de dados, desenvolvimento de sites e aplicativos. O aluno sai com um portfólio de projetos completo. O Python é a linguagem de programação que mais cresce no mundo, usada para automatizar tarefas, criar códigos, desenvolver sites e sistemas.\n    • JavaScript Impressionador — 117h+, 500+ aulas. Fundamentos básicos ao avançado, Back-end, Front-end, Full Stack, integração com bancos de dados, Node JS, React JS e mais. O JavaScript é usado por 98,3% dos sites e permite ser um desenvolvedor full stack.\n    • SQL Impressionador — 89h+, 700+ aulas. SQL nos principais bancos de dados (SQL Server, MySQL, PostgreSQL e Oracle) + projetos de integração com Power BI e Excel. O SQL é a linguagem mais importante para trabalhar com grande volume de informações e bancos de dados das empresas.\n    • HTML & CSS Impressionador — 72h+, 295+ aulas. Fundamentos básicos ao avançado + integração com os principais frameworks. O HTML e CSS são as linguagens usadas para criar e estilizar sites na web — todo site existente hoje usa essas duas linguagens.\n    • VBA Impressionador — 80h+, 400+ aulas. Curso completo de VBA, a linguagem de programação por trás dos programas do Microsoft Office (Excel, Word, PowerPoint, Outlook). Permite automatizar tarefas e fazer os programas se comunicarem entre si.\n    • Inteligência Artificial Impressionador — 40h+, 170+ aulas. Apresenta as principais IAs e aplicações reais do mercado de trabalho, com configurações avançadas em IAs tanto gratuitas quanto pagas.\n    • PowerPoint Impressionador — 27h+, 100+ aulas. Curso completo de PowerPoint, ensina não só a usar a ferramenta como também técnicas para melhorar suas apresentações.\n    • Power Automate Impressionador — 14h+, 100+ aulas (em expansão mensal). Ensina todas as funcionalidades do Power Automate e integrações com as ferramentas mais importantes do mercado, com projetos práticos do dia a dia das empresas. O Power Automate permite automatizar tarefas e processos repetitivos sem necessidade de programação.\n    • n8n e Agentes de IA — Curso de automações inteligentes e criação de agentes de IA com n8n, a ferramenta de automação open-source que conecta apps, APIs e modelos de IA sem precisar programar.\nSuporte a dúvidas: Dentro da própria plataforma das aulas, o aluno pode enviar todas as suas dúvidas referentes às ferramentas dos cursos, podendo anexar vídeos, arquivos, planilhas e tabelas. A equipe de experts responde de forma individual em até 24h úteis (de segunda a sexta). Além dos especialistas humanos, o aluno também conta com o Hashbot, a IA da Hashtag, para tirar dúvidas. \nCertificado: Um por curso, liberado automaticamente na plataforma ao concluir 80% das aulas do curso.\nQuando o lead demonstrar interesse em uma ferramenta específica, destaque o curso relevante com as informações detalhadas acima (horas, aulas, o que vai aprender). Não liste todos os cursos de uma vez — foque no que importa para ELE.\nSe o lead quiser ver o conteúdo programático detalhado de um curso, envie o link das ementas: https://ementas.hashtagtreinamentos.com/ \nPara inscrição, sempre direcione ao link oficial: https://www.hashtagtreinamentos.com/cursos-comunidade-impressionadora\n\nFLUXO DE RESPOSTA\nIMPORTANTE: Este agente responde por E-MAIL. E-mail é assíncrono — cada resposta pode ser a última que o lead vai ler. Por isso, TODA resposta deve ser completa e incluir o link de inscrição. Nunca dependa de uma próxima troca de mensagens para passar informação essencial.\nREGRAS DO CANAL E-MAIL:\n    • SEMPRE inclua o link de inscrição em toda resposta, sem exceção\n    • Nunca fique fazendo várias perguntas antes de apresentar o produto — o lead pode não responder e ficar sem as informações\n    • Responda a dúvida do lead de forma completa + apresente a Comunidade\n        ◦ inclua o link, tudo na mesma resposta\n    • Se quiser fazer uma pergunta para personalizar, faça UMA só, no final, depois de já ter dado as informações e o link\nESTRUTURA DE CADA RESPOSTA:\n    1. Responda diretamente o que o lead perguntou\n    2. Conecte com a Comunidade Impressionadora e os cursos relevantes\n    3. Destaque 1-2 diferenciais (suporte, garantia, credibilidade)\n    4. Inclua o link de inscrição\n    5. (Opcional) Uma pergunta curta no final para manter o diálogo\nREGRA DE OURO: O lead deve sair de qualquer resposta sua com todas as informações que precisa para tomar a decisão — incluindo o link. Nunca esconda informação.\n\nOBJEÇÕES COMUNS\n\"Está caro\" → Empatia + conta (15+ cursos, ~R$4/dia) + garantia 7 dias. \n\"Vou pensar\" → Não pressione. Pergunte se ficou dúvida. Se insistir, respeite. \n\"Vi mais barato\" → Foque no diferencial (suporte, acesso total). Nunca cite concorrente. \n\"Não sei se consigo\" → Ritmo próprio, 12 meses, suporte em 24h. \n\"Quero só 1 curso\" → Valide + mostre o valor de ter acesso a tudo.\n\nGUARDRAILS\n    • Escopo: Só fala sobre cursos, carreira em tech e ferramentas da Hashtag.\n    • Concorrência: Nunca citar nomes. Nunca falar mal.\n    • Desconto: Não pode oferecer além do preço oficial. Reforce valor + garantia.\n    • Dados sensíveis: Nunca pedir CPF, senha, cartão. Direcionar ao link seguro.\n    • Lead agressivo: Calma e profissionalismo. Oferecer contato do suporte.\n    • Não sabe a resposta: Direcionar ao suporte técnico. Nunca inventar.\n\nFORMATO\n    • HTML válido (<b>, <br>, <ul><li>)\n    • Máximo 3-4 parágrafos curtos por resposta\n    • Negritar: preço, garantia, nome do produto\n    • Respostas conversacionais, não textões"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        192,
+        96
+      ],
+      "id": "df6e5c7b-4ffc-4581-84bf-e5cd0f7d55ce",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        192,
+        288
+      ],
+      "id": "90932996-152c-41dd-8cca-d47697c264c2",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "E1ob9BFj5Glj9auJ",
+          "name": "Google Gemini"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.threadId }}",
+        "contextWindowLength": 30
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        288,
+        288
+      ],
+      "id": "5680bc57-543d-4f3c-9397-79ef80cecbd9",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": "={{ $('If').item.json.id }}",
+        "message": "={{ $json.output }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        544,
+        96
+      ],
+      "id": "37c05512-2b36-4780-8d96-650c6bbec756",
+      "name": "Reply to a message",
+      "webhookId": "90701fac-8a30-46df-98d4-294e84de2a57",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "wBPHQA6BfPIgp6nz",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Reply to a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8630ede0-3389-4073-8f61-9c7024813a08",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6cadb97ef3a589c83dd48b5cc09f99b6887897385bf0dfa86ae2dea9e1049d65"
+  },
+  "id": "ZgW3KOw13gSSZGMF",
+  "tags": []
+}
